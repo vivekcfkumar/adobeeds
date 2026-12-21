@@ -4,6 +4,7 @@
   --default-min-height: 360px;
   --min-height: var(--default-min-height);
 
+  color: var(--color-light);
   position: relative;
   overflow: hidden;
 
@@ -99,7 +100,6 @@
 
     div > *:first-child {
       margin-top: 0;
-      color: 
     }
 
     div > *:last-child {
