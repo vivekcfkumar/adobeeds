@@ -1,0 +1,93 @@
+/* Source: sap.com/events/sapnow .containerEvents.dx-row3
+ * phone < 640, tablet 640-979, tablet-landscape 980-1279, desktop >= 1280 */
+.event-hero {
+  box-sizing: border-box;
+  max-width: 1599px;
+  margin-inline: auto;
+  padding: 20px 24px 40px;
+
+  .event-hero-inner {
+    display: grid;
+    align-items: start;
+  }
+
+  .event-hero-text {
+    margin-bottom: 24px;
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 27px;
+    }
+  }
+
+  /* decorative image is hidden on phone/tablet in the source */
+  .event-hero-media {
+    display: none;
+
+    picture {
+      display: block;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+  }
+}
+
+@media (width >= 640px) {
+  .event-hero {
+    padding: 40px 48px 84px;
+
+    .event-hero-text {
+      margin-bottom: 40px;
+
+      h1 {
+        font-size: 56px;
+      }
+
+      p {
+        font-size: 18px;
+      }
+    }
+  }
+}
+
+@media (width >= 980px) {
+  .event-hero {
+    padding-inline: 120px 72px;
+
+    .event-hero-text {
+      max-width: 82.3%;
+    }
+  }
+}
+
+@media (width >= 1280px) {
+  .event-hero {
+    .event-hero-inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 4.25%;
+    }
+
+    .event-hero-text {
+      grid-area: 1 / 1;
+      max-width: none;
+    }
+
+    .event-hero-media {
+      display: block;
+      grid-area: 1 / 2;
+    }
+  }
+}

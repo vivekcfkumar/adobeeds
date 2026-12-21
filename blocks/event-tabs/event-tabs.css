@@ -1,0 +1,94 @@
+/* Source: sap.com/events/sapnow .inpageTabsLimited Tabs ("evening" theme)
+ * phone < 640, tablet 640-979, desktop >= 980
+ * Container edges match event-hero / event-cards: 24 / 48 / 120+72 px;
+ * the tab bar spans the centered 10/12 grid column (82.5% of the container). */
+.event-tabs {
+  box-sizing: border-box;
+  max-width: 1599px;
+
+  /* collapses with the H2 bottom margin: source H2-to-tabs distance is 44px / 60px */
+  margin: 44px auto 24px;
+  padding-inline: 24px;
+  color: #fff;
+
+  .event-tabs-list {
+    display: flex;
+    gap: 24px;
+    width: 82.5%;
+    margin-inline: auto;
+    overflow-x: auto;
+    border-block-end: 1px solid #2e3b48;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .event-tabs-tab {
+    position: relative;
+    flex: none;
+    margin: 0;
+    padding: 12px 4px 15px;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 15px;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover,
+    &:focus {
+      color: #a6e0ff;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    /* source draws the focus ring on the inner label: 2px white, 2px offset, 4px radius */
+    &:focus-visible::before {
+      content: "";
+      position: absolute;
+      inset: 8px 0 11px;
+      border: 2px solid #fff;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    &[aria-selected="true"] {
+      color: #4db1ff;
+    }
+
+    &[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 3px;
+      border-radius: 2px 2px 0 0;
+      background-color: #4db1ff;
+    }
+  }
+}
+
+@media (width >= 640px) {
+  .event-tabs {
+    margin-block: 60px 40px;
+    padding-inline: 48px;
+
+    .event-tabs-tab {
+      font-size: 16px;
+      line-height: 18px;
+    }
+  }
+}
+
+@media (width >= 980px) {
+  .event-tabs {
+    padding-inline: 120px 72px;
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "variantName": "event-cards",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "description": "Two image cards: 'Who should attend SAP NOW AI Tour?' and 'Why should I attend SAP NOW AI Tour?' (image, H3, paragraph)",
+    "responsiveMedia": {
+      "desktop": {
+        "sequenceSelector": "#main .containerEvents.dx-row5",
+        "imageSelector": "#main .containerEvents.dx-row5 .tile img"
+      },
+      "mobile": {
+        "sequenceSelector": "#main .containerEvents.dx-row5",
+        "imageSelector": "#main .containerEvents.dx-row5 .tile img"
+      },
+      "breakpoint": "none for images; cards go 2-up (517px wide) at 1280 to stacked (339px) at 390",
+      "alternatives": false,
+      "note": "Same image src at both widths (298330-sap-now-splash-who-2026.png, 296847-sap-now-splash-why-2026.png)."
+    },
+    "stylingNotes": "Two equal cards, card bg ~#1d232a with 1px border, image top (200px, blue art), H3 bold white ~14px, body-s grey-white text. Stacks on mobile."
+  },
+  "contentPattern": "One row per card: picture | H3 + paragraph(s) (+ optional CTA). Rendered as a list; image always on top of each card. 2-up from 640px, stacked below.",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "pagesUsing": [
+      "/events/sapnow"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-21"
+  },
+  "reuseGuidance": "Use for a small set of equal-weight image + heading + text cards. For many dated event tiles use event-grid."
+}
