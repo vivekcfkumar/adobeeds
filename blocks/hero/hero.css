@@ -5,7 +5,6 @@
   --min-height: var(--default-min-height);
 
   position: relative;
-  color: #fff;
   overflow: hidden;
 
   &.small {
@@ -100,7 +99,7 @@
 
     div > *:first-child {
       margin-top: 0;
-      color: #fff000
+      color: 
     }
 
     div > *:last-child {
@@ -152,6 +151,22 @@
       justify-content: center;
       text-align: center;
     }
+  }
+  > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 32px;
+  }
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero > div {
+    grid-template-columns: 1fr;
   }
 }
 
