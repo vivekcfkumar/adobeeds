@@ -1,0 +1,35 @@
+name: Weekly UDEX Version Check
+
+on:
+  schedule:
+    # Every Monday at 09:00 UTC
+    - cron: '0 9 * * 1'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-udex:
+    name: Check UDEX Updates
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: tools/udex/package-lock.json
+
+      - name: Install dependencies
+        working-directory: tools/udex
+        run: npm ci
+
+      - name: Check latest UDEX version
+        working-directory: tools/udex
+        run: node check-updates.mjs
