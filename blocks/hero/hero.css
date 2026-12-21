@@ -100,6 +100,7 @@
 
     div > *:first-child {
       margin-top: 0;
+      color: #fff000
     }
 
     div > *:last-child {
