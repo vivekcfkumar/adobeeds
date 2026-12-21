@@ -1,0 +1,20 @@
+{
+  "variantName": "event-tabs",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "description": "Region tabs: All locations (19), Asia Pacific Japan (8), Europe, Middle East, and Africa (8), Latin America (3); every regional panel is a filtered subset of All locations",
+    "stylingNotes": "H2 centered white ~24px bold. Tab bar: 4 tabs, active tab blue (#0070f2-ish) label with underline, others white; thin divider below. Panel: 4-col grid of tall dark tiles (~186px wide, image 186x128 top, centered H3 title, calendar icon + date, optional 'Watch the 2026 replays >' text link or outlined 'Get updates about 2027' button)."
+  },
+  "contentPattern": "One row per tab: tab label | region key (all | apj | emea | latam, any lowercase token). Renders an ARIA tablist (role=tab, aria-selected, roving tabindex, ArrowLeft/ArrowRight/Home/End) and filters the next .event-grid block in the same section by card data-region; key \"all\" (or empty) shows every card. First tab active. Works whether the grid decorates before or after the tabs (filter is stored on the grid as data-filter and re-applied when the grid decorates).",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "pagesUsing": [
+      "/events/sapnow"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-21"
+  },
+  "reuseGuidance": "Place directly before an event-grid in the same section. Not a general content-panel tabs block; use advanced-tabs for section-switching tabs."
+}
