@@ -2,13 +2,19 @@ name: Weekly UDEX Version Check
 
 on:
   schedule:
-    # Every Monday at 09:00 UTC
+    # Every Monday at 09:00 UTC (scheduled runs only start from the default branch)
     - cron: '0 9 * * 1'
 
   workflow_dispatch:
 
+# Needed to push the update branch and open the pull request.
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: udex-update
+  cancel-in-progress: false
 
 jobs:
   check-udex:
@@ -31,5 +37,43 @@ jobs:
         run: npm ci
 
       - name: Check latest UDEX version
+        id: check
         working-directory: tools/udex
         run: node check-updates.mjs
+
+      - name: Update UDEX packages
+        if: steps.check.outputs.update == 'true'
+        working-directory: tools/udex
+        env:
+          LATEST: ${{ steps.check.outputs.latest }}
+        run: |
+          npm install --save-exact \
+            "@sapudex/web-components@${LATEST}" \
+            "@sapudex/design-tokens@${LATEST}"
+
+      - name: Build UDEX date picker
+        if: steps.check.outputs.update == 'true'
+        working-directory: tools/udex
+        run: npm run build
+
+      - name: Create pull request
+        if: steps.check.outputs.update == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: udex/update-${{ steps.check.outputs.latest }}
+          base: ${{ github.event.repository.default_branch }}
+          delete-branch: true
+          add-paths: |
+            tools/udex/package.json
+            tools/udex/package-lock.json
+            scripts/vendor/udex/v${{ steps.check.outputs.latest }}/**
+          commit-message: 'chore(udex): update UDEX to ${{ steps.check.outputs.latest }}'
+          title: 'Update UDEX ${{ steps.check.outputs.current }} → ${{ steps.check.outputs.latest }}'
+          body: |
+            Automated weekly UDEX check found a new version.
+
+            - `@sapudex/web-components` and `@sapudex/design-tokens`: `${{ steps.check.outputs.current }}` → `${{ steps.check.outputs.latest }}`
+            - Rebuilt the date picker into `scripts/vendor/udex/v${{ steps.check.outputs.latest }}/`
+
+            The previous `v${{ steps.check.outputs.current }}` build is kept. Switch any code that loads it to the new folder after review.
+          labels: dependencies
