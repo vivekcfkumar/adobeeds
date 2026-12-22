@@ -56,6 +56,15 @@ jobs:
         working-directory: tools/udex
         run: npm run build
 
+      - name: Point the date-picker block at the new build
+        if: steps.check.outputs.update == 'true'
+        env:
+          CURRENT: ${{ steps.check.outputs.current }}
+          LATEST: ${{ steps.check.outputs.latest }}
+        run: |
+          sed -i "s/const UDEX_VERSION = '${CURRENT}';/const UDEX_VERSION = '${LATEST}';/" blocks/date-picker/date-picker.js
+          grep -q "const UDEX_VERSION = '${LATEST}';" blocks/date-picker/date-picker.js
+
       - name: Create pull request
         if: steps.check.outputs.update == 'true'
         uses: peter-evans/create-pull-request@v7
@@ -66,6 +75,7 @@ jobs:
           add-paths: |
             tools/udex/package.json
             tools/udex/package-lock.json
+            blocks/date-picker/date-picker.js
             scripts/vendor/udex/v${{ steps.check.outputs.latest }}/**
           commit-message: 'chore(udex): update UDEX to ${{ steps.check.outputs.latest }}'
           title: 'Update UDEX ${{ steps.check.outputs.current }} → ${{ steps.check.outputs.latest }}'
@@ -74,6 +84,7 @@ jobs:
 
             - `@sapudex/web-components` and `@sapudex/design-tokens`: `${{ steps.check.outputs.current }}` → `${{ steps.check.outputs.latest }}`
             - Rebuilt the date picker into `scripts/vendor/udex/v${{ steps.check.outputs.latest }}/`
+            - The `date-picker` block now loads the new build
 
-            The previous `v${{ steps.check.outputs.current }}` build is kept. Switch any code that loads it to the new folder after review.
+            The previous `v${{ steps.check.outputs.current }}` build is kept; remove it once this is live. Check the SAP NOW date filter on the branch preview before merging.
           labels: dependencies

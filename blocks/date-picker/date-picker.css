@@ -1,0 +1,71 @@
+.date-picker {
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  max-width: 1599px;
+  margin: 24px auto 40px;
+  padding-inline: 24px;
+
+  &.is-failed {
+    display: none;
+  }
+
+  .date-picker-control {
+    position: relative;
+    display: flex;
+    flex-flow: row wrap;
+    gap: 6px 16px;
+    align-items: center;
+    width: min(100%, 320px);
+    text-align: start;
+  }
+
+  .date-picker-label {
+    flex-basis: 100%;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .date-picker-field {
+    display: block;
+    flex-basis: 100%;
+
+    /* reserve the field's height until UDEX has rendered it */
+    min-block-size: 42px;
+  }
+
+  .date-picker-clear {
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    text-decoration: underline;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}
+
+@media (width >= 640px) {
+  .date-picker {
+    padding-inline: 48px;
+
+    /* beside the field, outside its box, so the field stays centred on the grid */
+    .date-picker-clear {
+      position: absolute;
+      bottom: 0;
+      left: calc(100% + 16px);
+    }
+  }
+}
+
+@media (width >= 980px) {
+  .date-picker {
+    padding-inline: 120px 72px;
+  }
+}
