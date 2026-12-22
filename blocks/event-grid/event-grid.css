@@ -1,0 +1,210 @@
+/* Source: sap.com/events/sapnow .inpageTabsLimited tab panel, TileEvents "evening" tiles
+ * phone < 640 (1-up), tablet 640-979 (2-up), desktop >= 980 (4-up), 48px gutters.
+ * Container edges match event-tabs: 24 / 48 / 120+72 px, max-width 1599px;
+ * the grid spans the centered 10/12 column (82.5% of the container). */
+.event-grid {
+  box-sizing: border-box;
+  max-width: 1599px;
+  margin-inline: auto;
+  padding-inline: 24px;
+
+  .event-grid-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    width: 82.5%;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+
+  .event-grid-card {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid #000;
+    border-radius: 4px;
+    background-color: rgb(29 35 42);
+    box-shadow: rgb(0 0 0 / 20%) 0 2px 8px 0, rgb(255 255 255 / 60%) 0 0 2px 0;
+    color: #eaecee;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: start;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .event-grid-image {
+    height: 128px;
+    overflow: hidden;
+
+    picture {
+      display: block;
+      height: 100%;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 128px;
+      object-fit: cover;
+    }
+  }
+
+  .event-grid-body {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 16px 24px;
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      margin: 0;
+      color: #eaecee;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
+      text-align: center;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  /* source schedule row: 8px padding-top on top of the 8px column gap */
+  .event-grid-date {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 8px;
+    color: #eaecee;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .event-grid-icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: #a9b4be;
+  }
+
+  /* source links row: pinned to the tile bottom, 8px padding-top */
+  .event-grid-cta {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  /* WYSIWYG canvas wraps the <p> in .prosemirror-editor: pin the wrapper instead */
+  .event-grid-body .prosemirror-editor:has(.event-grid-cta) {
+    margin-top: auto;
+  }
+
+  a.event-grid-link {
+    display: block;
+    align-self: flex-start;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    text-align: left;
+    text-decoration: none;
+    text-underline-offset: 3px;
+    text-wrap: balance;
+
+    &::after {
+      content: '';
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      margin-inline-start: 4px;
+      vertical-align: middle;
+      background-color: currentcolor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.8 3.8 10.2 8l-4.4 4.2' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+    }
+
+    &:visited {
+      color: #d1efff;
+    }
+
+    &:hover,
+    &:focus {
+      color: #a6e0ff;
+      text-decoration: underline;
+    }
+
+    &:active {
+      color: #4db1ff;
+    }
+
+    &:focus-visible {
+      border-radius: 2px;
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+  }
+
+  /* Author Kit button (a.btn.btn-outline): source secondary "evening" button, size L */
+  a.btn.btn-outline {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 42px;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid #fff;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 17.6px;
+    text-align: center;
+    text-decoration: none;
+
+    &:hover {
+      border-color: #fff;
+      background-color: #fff3;
+      color: #fff;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: -4px;
+    }
+  }
+}
+
+@media (width >= 640px) {
+  .event-grid {
+    padding-inline: 48px;
+
+    .event-grid-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (width >= 980px) {
+  .event-grid {
+    padding-inline: 120px 72px;
+
+    .event-grid-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
