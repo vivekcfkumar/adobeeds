@@ -17,7 +17,10 @@ body.sap-event-template {
   color-scheme: dark;
   background-color: var(--sap-event-bg);
   color: var(--sap-event-text);
-  font-family: var(--sapFontFamily, "72 Brand Variable", "72", Arial, Helvetica, sans-serif);
+
+  /* "72 Brand Variable" comes from the tokens' font-face.css. It is listed before the token because
+   * the UDEX date picker's UI5 runtime overwrites --sapFontFamily on :root with "72", "72full". */
+  font-family: "72 Brand Variable", var(--sapFontFamily, "72", Arial, Helvetica, sans-serif);
 
   main .section {
     background-color: var(--sap-event-bg);
@@ -39,7 +42,7 @@ body.sap-event-template {
     h2 {
       margin: 0 0 var(--udexSpacer20, 20px);
       color: var(--sap-event-text);
-      font-family: var(--sapFontHeaderFamily, inherit);
+      font-family: "72 Brand Variable", var(--sapFontHeaderFamily, Arial, Helvetica, sans-serif);
       font-size: var(--udexTypographyHeadingBoldXXSFontSize, 20px);
       font-weight: 700;
       line-height: 26px;
