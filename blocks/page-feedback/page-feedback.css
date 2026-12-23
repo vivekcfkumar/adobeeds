@@ -1,3 +1,6 @@
+/* UDEX design tokens (--udex*, --sap*) are camelCase by design; see templates/sap-event/sap-event.css */
+/* stylelint-disable custom-property-pattern */
+
 .page-feedback {
   display: flex;
   flex-direction: column;
@@ -11,7 +14,7 @@
     font-size: 16px;
     font-weight: 500;
     line-height: 17.6px;
-    color: rgb(0 0 0);
+    color: var(--udexColorNeutralBlack, #000);
     text-align: center;
   }
 
@@ -33,10 +36,10 @@
     inline-size: 42px;
     block-size: 42px;
     padding: 11px;
-    border: 1px solid #0057d2;
-    border-radius: 8px;
-    background: #0057d2;
-    color: #fff;
+    border: 1px solid var(--udexColorBlue8, #0057d2);
+    border-radius: var(--udexRadiusM, 8px);
+    background: var(--udexColorBlue8, #0057d2);
+    color: var(--udexColorNeutralWhite, #fff);
     cursor: pointer;
 
     &:disabled {

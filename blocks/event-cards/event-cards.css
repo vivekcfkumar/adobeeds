@@ -1,3 +1,6 @@
+/* UDEX design tokens (--udex*, --sap*) are camelCase by design; see templates/sap-event/sap-event.css */
+/* stylelint-disable custom-property-pattern */
+
 /* Source: sap.com/events/sapnow .containerEvents.dx-row5 (TileEvents, "evening" theme)
  * phone < 640, tablet 640-979, tablet-landscape 980-1279, desktop >= 1280
  * Container edges match event-hero: 24 / 48 / 120+72 px */
@@ -20,11 +23,11 @@
     flex-direction: column;
     margin: 0;
     overflow: hidden;
-    border: 1px solid #000;
-    border-radius: 4px;
+    border: 1px solid var(--udexColorNeutralBlack, #000);
+    border-radius: var(--udexRadiusXS, 4px);
     background-color: #1d232a;
     box-shadow: 0 2px 8px 0 rgb(0 0 0 / 20%), 0 0 2px 0 rgb(255 255 255 / 60%);
-    color: #eaecee;
+    color: var(--udexColorGrey2, #eaecee);
   }
 
   .event-cards-image {
@@ -54,17 +57,17 @@
 
     h3 {
       margin: 0;
-      color: #eaecee;
+      color: var(--udexColorGrey2, #eaecee);
       font-size: 16px;
 
-      /* source is "72" at 500; the local Arial fallback has no 500, so 700 keeps the hierarchy */
-      font-weight: 700;
+      /* source weight; the UDEX "72 Brand Variable" font (sap-event template) has 500 */
+      font-weight: 500;
       line-height: 24px;
     }
 
     p {
       margin: 0;
-      color: #eaecee;
+      color: var(--udexColorGrey2, #eaecee);
       font-size: 16px;
       font-weight: 400;
       line-height: 24px;

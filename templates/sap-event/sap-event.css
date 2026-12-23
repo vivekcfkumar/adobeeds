@@ -1,13 +1,23 @@
-/* SAP dark event page (metadata: template = sap-event) */
+/* SAP dark event page (metadata: template = sap-event).
+ * UDEX design tokens (--udex*, --sap*) are camelCase by design. */
+/* stylelint-disable custom-property-pattern */
+
+/* UDEX design tokens (CSS custom properties on :root) and the SAP "72 Brand Variable" font,
+ * copied from @sapudex/design-tokens by tools/udex (npm run build:tokens). Only pages using
+ * this template load them. The weekly UDEX workflow updates the version in these paths. */
+@import url('../../scripts/vendor/udex/v2.63.1/tokens/sap_glow.css');
+@import url('../../scripts/vendor/udex/v2.63.1/tokens/font-face.css');
+
 body.sap-event-template {
-  --sap-event-bg: #12171c;
-  --sap-event-text: #eaecee;
-  --sap-event-feedback-bg: #f5f6f7;
+  /* page colours from the UDEX palette; the fallbacks are the same values */
+  --sap-event-bg: var(--udexColorGrey11, #12171c);
+  --sap-event-text: var(--udexColorGrey2, #eaecee);
+  --sap-event-feedback-bg: var(--udexColorGrey1, #f5f6f7);
 
   color-scheme: dark;
   background-color: var(--sap-event-bg);
   color: var(--sap-event-text);
-  font-family: "72", "72full", Arial, Helvetica, sans-serif;
+  font-family: var(--sapFontFamily, "72 Brand Variable", "72", Arial, Helvetica, sans-serif);
 
   main .section {
     background-color: var(--sap-event-bg);
@@ -15,7 +25,7 @@ body.sap-event-template {
 
   /* source: 80px from the cards to the h2, 84px from the last tile to the feedback band */
   main .section:has(.event-tabs) {
-    padding-block-end: 84px;
+    padding-block-end: var(--udexSpacer84, 84px);
   }
 
   /* same container edges as event-tabs / event-grid, so the h2 centers on the grid column */
@@ -23,33 +33,36 @@ body.sap-event-template {
     box-sizing: border-box;
     max-width: 1599px;
     margin-inline: auto;
-    padding: 40px 24px 0;
+    padding: var(--udexSpacer40, 40px) var(--udexSpacer24, 24px) 0;
     text-align: center;
 
     h2 {
-      margin: 0 0 20px;
+      margin: 0 0 var(--udexSpacer20, 20px);
       color: var(--sap-event-text);
-      font-size: 20px;
+      font-family: var(--sapFontHeaderFamily, inherit);
+      font-size: var(--udexTypographyHeadingBoldXXSFontSize, 20px);
       font-weight: 700;
       line-height: 26px;
     }
 
     @media (width >= 640px) {
-      padding-inline: 48px;
+      padding-inline: var(--udexSpacer48, 48px);
 
       h2 {
-        font-size: 24px;
+        font-size: var(--udexTypographyHeadingBoldXSFontSize, 24px);
       }
     }
 
     @media (width >= 980px) {
-      padding-inline: 120px 72px;
+      padding-inline: var(--udexSpacer120, 120px) var(--udexSpacer72, 72px);
     }
   }
 
   main .section:has(.page-feedback) {
     color-scheme: light;
     background-color: var(--sap-event-feedback-bg);
+
+    /* source value; the nearest UDEX token (--sapTextColor, #223548) is a shade lighter */
     color: #1d2d3e;
   }
 }

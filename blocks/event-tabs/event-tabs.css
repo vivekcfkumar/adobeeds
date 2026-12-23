@@ -1,3 +1,6 @@
+/* UDEX design tokens (--udex*, --sap*) are camelCase by design; see templates/sap-event/sap-event.css */
+/* stylelint-disable custom-property-pattern */
+
 /* Source: sap.com/events/sapnow .inpageTabsLimited Tabs ("evening" theme)
  * phone < 640, tablet 640-979, desktop >= 980
  * Container edges match event-hero / event-cards: 24 / 48 / 120+72 px;
@@ -9,7 +12,7 @@
   /* collapses with the H2 bottom margin: source H2-to-tabs distance is 44px / 60px */
   margin: 44px auto 24px;
   padding-inline: 24px;
-  color: #fff;
+  color: var(--udexColorNeutralWhite, #fff);
 
   .event-tabs-list {
     display: flex;
@@ -32,7 +35,7 @@
     padding: 12px 4px 15px;
     border: 0;
     background: none;
-    color: #fff;
+    color: var(--udexColorNeutralWhite, #fff);
     font: inherit;
     font-size: 14px;
     font-weight: 500;
@@ -42,7 +45,7 @@
 
     &:hover,
     &:focus {
-      color: #a6e0ff;
+      color: var(--udexColorBlue3, #a6e0ff);
     }
 
     &:focus-visible {
@@ -54,13 +57,13 @@
       content: "";
       position: absolute;
       inset: 8px 0 11px;
-      border: 2px solid #fff;
+      border: 2px solid var(--udexColorNeutralWhite, #fff);
       border-radius: 6px;
       pointer-events: none;
     }
 
     &[aria-selected="true"] {
-      color: #4db1ff;
+      color: var(--udexColorBlue5, #4db1ff);
     }
 
     &[aria-selected="true"]::after {
@@ -70,7 +73,7 @@
       bottom: 0;
       height: 3px;
       border-radius: 2px 2px 0 0;
-      background-color: #4db1ff;
+      background-color: var(--udexColorBlue5, #4db1ff);
     }
   }
 }

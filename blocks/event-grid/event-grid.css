@@ -1,3 +1,6 @@
+/* UDEX design tokens (--udex*, --sap*) are camelCase by design; see templates/sap-event/sap-event.css */
+/* stylelint-disable custom-property-pattern */
+
 /* Source: sap.com/events/sapnow .inpageTabsLimited tab panel, TileEvents "evening" tiles
  * phone < 640 (1-up), tablet 640-979 (2-up), desktop >= 980 (4-up), 48px gutters.
  * Container edges match event-tabs: 24 / 48 / 120+72 px, max-width 1599px;
@@ -22,7 +25,7 @@
     width: 82.5%;
     margin: 0 auto;
     padding: 48px 0;
-    color: #eaecee;
+    color: var(--udexColorGrey2, #eaecee);
     font-size: 16px;
     text-align: center;
 
@@ -36,11 +39,11 @@
     flex-direction: column;
     margin: 0;
     overflow: hidden;
-    border: 1px solid #000;
-    border-radius: 4px;
+    border: 1px solid var(--udexColorNeutralBlack, #000);
+    border-radius: var(--udexRadiusXS, 4px);
     background-color: rgb(29 35 42);
     box-shadow: rgb(0 0 0 / 20%) 0 2px 8px 0, rgb(255 255 255 / 60%) 0 0 2px 0;
-    color: #eaecee;
+    color: var(--udexColorGrey2, #eaecee);
     font-size: 16px;
     line-height: 24px;
     text-align: start;
@@ -81,7 +84,7 @@
     h5,
     h6 {
       margin: 0;
-      color: #eaecee;
+      color: var(--udexColorGrey2, #eaecee);
       font-size: 16px;
       font-weight: 500;
       line-height: 24px;
@@ -100,7 +103,7 @@
     align-items: center;
     justify-content: flex-start;
     padding-top: 8px;
-    color: #eaecee;
+    color: var(--udexColorGrey2, #eaecee);
     font-size: 14px;
     line-height: 21px;
   }
@@ -109,7 +112,7 @@
     flex: none;
     width: 20px;
     height: 20px;
-    color: #a9b4be;
+    color: var(--udexColorGrey4, #a9b4be);
   }
 
   /* source links row: pinned to the tile bottom, 8px padding-top */
@@ -128,7 +131,7 @@
   a.event-grid-link {
     display: block;
     align-self: flex-start;
-    color: #fff;
+    color: var(--udexColorNeutralWhite, #fff);
     font-size: 16px;
     font-weight: 400;
     line-height: 24px;
@@ -149,22 +152,22 @@
     }
 
     &:visited {
-      color: #d1efff;
+      color: var(--udexColorBlue2, #d1efff);
     }
 
     &:hover,
     &:focus {
-      color: #a6e0ff;
+      color: var(--udexColorBlue3, #a6e0ff);
       text-decoration: underline;
     }
 
     &:active {
-      color: #4db1ff;
+      color: var(--udexColorBlue5, #4db1ff);
     }
 
     &:focus-visible {
       border-radius: 2px;
-      outline: 2px solid #fff;
+      outline: 2px solid var(--udexColorNeutralWhite, #fff);
       outline-offset: 2px;
     }
   }
@@ -179,10 +182,10 @@
     min-height: 42px;
     margin: 0;
     padding: 12px 14px;
-    border: 1px solid #fff;
-    border-radius: 8px;
+    border: 1px solid var(--udexColorNeutralWhite, #fff);
+    border-radius: var(--udexRadiusM, 8px);
     background-color: transparent;
-    color: #fff;
+    color: var(--udexColorNeutralWhite, #fff);
     font-size: 16px;
     font-weight: 500;
     line-height: 17.6px;
@@ -190,13 +193,13 @@
     text-decoration: none;
 
     &:hover {
-      border-color: #fff;
-      background-color: #fff3;
-      color: #fff;
+      border-color: var(--udexColorNeutralWhite, #fff);
+      background-color: var(--udexColorNeutralWhite20, #fff3);
+      color: var(--udexColorNeutralWhite, #fff);
     }
 
     &:focus-visible {
-      outline: 2px solid #fff;
+      outline: 2px solid var(--udexColorNeutralWhite, #fff);
       outline-offset: -4px;
     }
   }
