@@ -12,8 +12,8 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@sapudex/design-tokens": "2.63.1",
-    "@sapudex/web-components": "2.63.1"
+    "@sapudex/design-tokens": "2.64.0",
+    "@sapudex/web-components": "2.64.0"
   },
   "devDependencies": {
     "@rollup/plugin-node-resolve": "^16.1.0",
